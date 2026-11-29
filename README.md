@@ -177,26 +177,6 @@ WHERE rp.reservation_id = %s;
 ```
 Balance is computed as `total_cost - total_paid`, ensuring 100% financial accuracy.
 
----
-
-## 🎬 9-Step Demonstration Workflow (Explainer Video Script)
-
-Follow this verified sequence during your recorded video presentation (with your camera/face visible):
-
-| Step | Action in Application | Behind-the-Scenes Database / SQL Behavior |
-|:---:|:---|:---|
-| **1** | **Create a Passenger**<br>Navigate to *Passengers* > *Add Passenger*.<br>Enter name, email, phone, and passport (e.g., `P99887766`). | `INSERT INTO passenger (first_name, last_name, email, phone, passport_number) VALUES (%s, %s, %s, %s, %s)` |
-| **2** | **Create Flight Schedule, Leg & Cost**<br>Navigate to *Flight Schedules* > *New Schedule*.<br>Add flight `HW-901` from MNL to CEB.<br>Add a Flight Leg and assign Flight Cost (`base_fare: 4500`, `tax: 540`, `baggage: 350`). | `INSERT INTO flight_schedule ...`<br>`INSERT INTO flight_leg (schedule_id, leg_sequence, origin_code, dest_code, ...) VALUES (...)`<br>`INSERT INTO flight_cost (leg_id, base_fare, tax_amount, baggage_fee) VALUES (...)` |
-| **3** | **Book a Reservation**<br>Navigate to *Reservations* > *New Reservation*.<br>Select newly created passenger, booking agent, status `CONFIRMED`, party size `1`. | `INSERT INTO reservation (passenger_id, agent_id, reservation_code, reservation_status, party_size) VALUES (...)` |
-| **4** | **Link Flight Legs (Multi-Leg Itinerary)**<br>From the Reservation details page, click **Link Flight Leg**.<br>Select Leg `HW-901` and assign a seat number (e.g., `12A`). Link an additional connecting leg if desired. | `INSERT INTO reservation_leg (reservation_id, leg_id, seat_number, status) VALUES (%s, %s, %s, 'CONFIRMED')`<br>*(Cost automatically updates in calculation breakdown)* |
-| **5** | **Record & Link Payments**<br>Click **Add & Link Payment** modal.<br>Record a payment of `5390.00` via `CREDIT_CARD`. | Atomic transaction:<br>1. `INSERT INTO payment (amount, payment_method, payment_status, reference_code) VALUES (...)`<br>2. `INSERT INTO reservation_payment (reservation_id, payment_id) VALUES (...)` |
-| **6** | **View Complete Reservation Details**<br>Open the reservation view page.<br>Show passenger details, agent, itinerary legs, seats, payments, non-inflated financial total, and `0.00` remaining balance. | Parameterized multi-query aggregate with independent cost and payment sums. |
-| **7** | **Update Passenger & Reservation Details**<br>Edit the passenger's phone or email.<br>Update the reservation status from `CONFIRMED` to `COMPLETED`. | `UPDATE passenger SET email = %s, phone = %s WHERE passenger_id = %s`<br>`UPDATE reservation SET reservation_status = %s WHERE reservation_id = %s` |
-| **8** | **Unlink Leg / Payment (Verify Non-Deletion)**<br>Click **Unlink** on one of the payments or legs.<br>Confirm removal from the reservation table.<br>Navigate to the *Payments* or *Flight Legs* main list and demonstrate that the original payment or leg record **still exists**! | `DELETE FROM reservation_payment WHERE reservation_id = %s AND payment_id = %s`<br>*(Original record in `payment` table is preserved intact)* |
-| **9** | **Trigger Safe Deletion Restriction (Error Handling)**<br>Navigate to *Airports*.<br>Attempt to delete Airport `MNL` (Ninoy Aquino Int'l).<br>Show the graceful red alert banner stating that active flight schedules depend on this record. | MySQL engine intercepts FK violation (Errno 1451). Application rolls back and presents friendly warning without crashing. |
-
----
-
 ## 📂 Project Directory Structure
 
 ```
@@ -239,6 +219,6 @@ HarborWing_Air_Part2_CRUD/
 
 ## 👨‍💻 Author & Submission Information
 - **Course:** IT8 — Advanced Database Systems / Systems Integration
-- **Student GitHub:** [@Und3rY0U](https://github.com/Und3rY0U)
+- **Student GitHub:** [Joshua-Dalisay](https://github.com/Joshua-Dalisay)
 - **Midterm Schema Repository:** [HarborWing_Air_IT8_Midterm](https://github.com/Und3rY0U/HarborWing_Air_IT8_Midterm)
 - **Part 2 Application Repository:** [HarborWing_Air_Part2_CRUD](https://github.com/Und3rY0U/HarborWing_Air_Part2_CRUD)
