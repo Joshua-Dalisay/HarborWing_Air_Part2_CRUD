@@ -177,26 +177,6 @@ WHERE rp.reservation_id = %s;
 ```
 Balance is computed as `total_cost - total_paid`, ensuring 100% financial accuracy.
 
----
-
-## 🎬 9-Step Demonstration Workflow (Explainer Video Script)
-
-Follow this verified sequence during your recorded video presentation (with your camera/face visible):
-
-| Step | Action in Application | Behind-the-Scenes Database / SQL Behavior |
-|:---:|:---|:---|
-| **1** | **Create a Passenger**<br>Click **Passengers** in navbar > **+ Add Passenger**.<br>Enter: First Name: `Alex`, Last Name: `Santos`, Email: `alex.santos@gmail.com`, Phone: `+1-555-0199`, Address: `123 Ocean Blvd`, City: `Boston`, State: `MA`, Country: `United States`. | `INSERT INTO passenger (first_name, last_name, email_address, phone_number, address_lines, city, state_province_county, country) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)` |
-| **2** | **Create Flight Schedule, Leg & Cost**<br>Click **Schedules** > **+ New Schedule**.<br>Flight No: `HW999`, Aircraft Type: `DHC-8-400`, Origin: `BOS`, Destination: `ACK`, Scheduled Departure & Arrival times.<br>Then in **Flight Legs**, add a leg for `HW999`.<br>In **Flight Costs** (under *More*), define valid dates and Cost Amount `$350.00`. | `INSERT INTO flight_schedule (flight_number, usual_aircraft_type_code, origin_airport, destination_airport, scheduled_departure_time, scheduled_arrival_time) VALUES (...)`<br>`INSERT INTO flight_leg (scheduled_flight, origin_airport, destination_airport) VALUES (...)`<br>`INSERT INTO flight_cost (flight_number, aircraft_type_code, valid_from_date, valid_to_date, cost_amount) VALUES (...)` |
-| **3** | **Book a Reservation**<br>Click **Reservations** > **+ New Reservation**.<br>Select passenger `Alex Santos`, optional Booking Agent, Status `CONFIRMED`, Ticket Type `STANDARD`, Travel Class `ECONOMY`, Party Size `1`. | `INSERT INTO reservation (main_passenger_id, booking_agent_id, reservation_status_code, ticket_type_code, travel_class_code, number_in_party, creation_date_time) VALUES (...)` |
-| **4** | **Link Flight Leg to Reservation**<br>From the Reservation details page, click **+ Add Flight Leg**.<br>Select Leg `HW999 (BOS -> ACK)`. | `INSERT INTO reservation_leg (reservation_id, leg_id) VALUES (%s, %s)`<br>*(Junction table associates the flight leg without duplicating flight records)* |
-| **5** | **Record & Link Payment**<br>Click **+ Link / Record Payment** modal.<br>Choose *Create NEW Payment & Link Atomically*, enter Amount: `$350.00`, Status: `COMPLETED`. | Atomic transaction scope:<br>1. `INSERT INTO payment (payment_amount, payment_status_code, payment_date) VALUES (...)`<br>2. `INSERT INTO reservation_payment (reservation_id, payment_id) VALUES (...)` |
-| **6** | **View Complete Reservation Details**<br>Show passenger profile, booking specifics, flight itinerary legs, payment ledger, and non-inflated financial summary. | Parameterized multi-query aggregate with independent cost and payment sums avoiding Cartesian product distortion. |
-| **7** | **Update Passenger & Reservation Details**<br>Edit passenger phone or address.<br>Update reservation status from `CONFIRMED` to `COMPLETED`. | `UPDATE passenger SET phone_number = %s, address_lines = %s WHERE passenger_id = %s`<br>`UPDATE reservation SET reservation_status_code = %s WHERE reservation_id = %s` |
-| **8** | **Unlink Leg or Payment (Verify Non-Deletion)**<br>Click **Remove Link** on the payment in the reservation.<br>Confirm link is removed.<br>Navigate to **Payments** in the top navbar and demonstrate that Payment `$350.00` **still exists in the database ledger**! | `DELETE FROM reservation_payment WHERE reservation_id = %s AND payment_id = %s`<br>*(Original record in `payment` table is preserved intact for financial audit logs)* |
-| **9** | **Trigger Safe Deletion Restriction (Error Handling)**<br>Click **Airports** in navbar.<br>Attempt to delete Airport `BOS` (Logan International Airport).<br>Show the red alert banner stating that active flight schedules depend on this airport. | MySQL engine intercepts FK violation (Errno 1451). Application catches the error, rolls back transaction, and presents friendly explanation without crashing. |
-
----
-
 ## 📂 Project Directory Structure
 
 ```
@@ -239,6 +219,6 @@ HarborWing_Air_Part2_CRUD/
 
 ## 👨‍💻 Author & Submission Information
 - **Course:** IT8 — Advanced Database Systems / Systems Integration
-- **Student GitHub:** [@Und3rY0U](https://github.com/Und3rY0U)
+- **Student GitHub:** [Joshua-Dalisay](https://github.com/Joshua-Dalisay)
 - **Midterm Schema Repository:** [HarborWing_Air_IT8_Midterm](https://github.com/Und3rY0U/HarborWing_Air_IT8_Midterm)
 - **Part 2 Application Repository:** [HarborWing_Air_Part2_CRUD](https://github.com/Und3rY0U/HarborWing_Air_Part2_CRUD)
