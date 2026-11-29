@@ -221,4 +221,4 @@ HarborWing_Air_Part2_CRUD/
 - **Course:** IT8 — Advanced Database Systems / Systems Integration
 - **Student GitHub:** [Joshua-Dalisay](https://github.com/Joshua-Dalisay)
 - **Midterm Schema Repository:** [HarborWing_Air_IT8_Midterm](https://github.com/Und3rY0U/HarborWing_Air_IT8_Midterm)
-- **Part 2 Application Repository:** [HarborWing_Air_Part2_CRUD](https://github.com/Und3rY0U/HarborWing_Air_Part2_CRUD)
+- **Part 2 Application Repository:** [HarborWing_Air_Part2_CRUD](https://github.com/Joshua-Dalisay/HarborWing_Air_Part2_CRUD)
