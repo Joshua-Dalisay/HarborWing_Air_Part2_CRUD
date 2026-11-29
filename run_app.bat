@@ -5,5 +5,6 @@ echo ========================================================
 echo Starting HarborWing Air Management Portal...
 echo URL: http://localhost:5000
 echo ========================================================
+start "" http://localhost:5000
 python app.py
 pause
