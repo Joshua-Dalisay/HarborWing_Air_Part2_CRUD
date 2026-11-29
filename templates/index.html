@@ -10,12 +10,15 @@
         </h2>
         <p class="text-muted mb-0">Airline Management Portal for staff and agents to handle reservations, flight schedules, and passenger manifests.</p>
     </div>
-    <div class="col-md-4 text-md-end mt-3 mt-md-0">
-        <a href="{{ url_for('reservations_create') }}" class="btn btn-primary me-2 shadow-sm">
+    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('reservations_create') }}" class="btn btn-primary me-1 shadow-sm">
             <i class="bi bi-plus-circle me-1"></i> New Reservation
         </a>
-        <a href="{{ url_for('passengers_create') }}" class="btn btn-outline-primary shadow-sm">
+        <a href="{{ url_for('passengers_create') }}" class="btn btn-outline-primary me-1 shadow-sm">
             <i class="bi bi-person-plus me-1"></i> New Passenger
+        </a>
+        <a href="{{ url_for('schedules_create') }}" class="btn btn-outline-info shadow-sm">
+            <i class="bi bi-calendar-plus me-1"></i> New Schedule
         </a>
     </div>
 </div>

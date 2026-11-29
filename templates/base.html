@@ -39,34 +39,42 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {% if 'schedules' in request.endpoint %}active{% endif %}" href="{{ url_for('schedules_list') }}">
+                            <i class="bi bi-calendar3 me-1"></i> Schedules
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'legs' in request.endpoint %}active{% endif %}" href="{{ url_for('legs_list') }}">
+                            <i class="bi bi-signpost-split me-1"></i> Flight Legs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'airports' in request.endpoint %}active{% endif %}" href="{{ url_for('airports_list') }}">
+                            <i class="bi bi-geo-alt me-1"></i> Airports
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {% if 'payments' in request.endpoint %}active{% endif %}" href="{{ url_for('payments_list') }}">
                             <i class="bi bi-credit-card me-1"></i> Payments
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if 'agents' in request.endpoint %}active{% endif %}" href="{{ url_for('agents_list') }}">
-                            <i class="bi bi-briefcase me-1"></i> Booking Agents
-                        </a>
-                    </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.endpoint in ['airports_list', 'schedules_list', 'legs_list', 'costs_list', 'calendar_list'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-compass me-1"></i> Flights & Ops
+                        <a class="nav-link dropdown-toggle {% if request.endpoint in ['costs_list', 'agents_list', 'calendar_list'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-grid me-1"></i> More
                         </a>
                         <ul class="dropdown-menu shadow">
-                            <li><a class="dropdown-item" href="{{ url_for('airports_list') }}"><i class="bi bi-geo-alt me-2"></i>Airports</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('schedules_list') }}"><i class="bi bi-calendar3 me-2"></i>Flight Schedules</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('legs_list') }}"><i class="bi bi-signpost-split me-2"></i>Flight Legs</a></li>
-                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ url_for('costs_list') }}"><i class="bi bi-tag me-2"></i>Flight Costs</a></li>
-                            <li><a class="dropdown-item" href="{{ url_for('calendar_list') }}"><i class="bi bi-calendar-event me-2"></i>Calendar Dimension</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('agents_list') }}"><i class="bi bi-briefcase me-2"></i>Booking Agents</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('calendar_list') }}"><i class="bi bi-calendar-event me-2"></i>Calendar Dates</a></li>
                         </ul>
                     </li>
                 </ul>
                 <div class="d-flex align-items-center text-white small">
                     <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 me-2">
-                        <i class="bi bi-database-check me-1"></i> MySQL 8.4 Connected
+                        <i class="bi bi-database-check me-1"></i> MySQL Connected
                     </span>
-                    <span class="text-white-50">Database: harborwing_air</span>
+                    <span class="text-white-50">harborwing_air</span>
                 </div>
             </div>
         </div>
