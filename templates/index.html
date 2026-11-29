@@ -8,7 +8,7 @@
         <h2 class="fw-bold text-dark mb-1">
             <i class="bi bi-airplane-fill text-primary me-2"></i> HarborWing Air Operations Portal
         </h2>
-        <p class="text-muted mb-0">Part 2: Database CRUD Application for employees to manage airline reservations, schedules, and billing without writing SQL.</p>
+        <p class="text-muted mb-0">Airline Management Portal for staff and agents to handle reservations, flight schedules, and passenger manifests.</p>
     </div>
     <div class="col-md-4 text-md-end mt-3 mt-md-0">
         <a href="{{ url_for('reservations_create') }}" class="btn btn-primary me-2 shadow-sm">
@@ -131,47 +131,38 @@
         </div>
     </div>
 
-    <!-- Right Column: Required Demonstration Workflow Checklist -->
+    <!-- Right Column: Active Flight Schedules -->
     <div class="col-lg-5">
-        <div class="card shadow-sm border-primary border-2 h-100">
-            <div class="card-header bg-primary text-white py-3">
-                <h5 class="fw-bold mb-0">
-                    <i class="bi bi-camera-video-fill me-2"></i> Required Video Demonstration Workflow
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-airplane text-info me-2"></i> Scheduled Flights
                 </h5>
-                <small class="text-white-50">Follow this 9-step sequence during your video presentation:</small>
+                <a href="{{ url_for('schedules_list') }}" class="btn btn-sm btn-outline-secondary">View All</a>
             </div>
-            <div class="card-body p-3">
-                <ol class="list-group list-group-numbered list-group-flush small">
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <div><strong>Create a passenger:</strong> Go to Passengers and add a new customer.</div>
-                        <a href="{{ url_for('passengers_create') }}" class="btn btn-xs btn-outline-primary ms-2">Go</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <div><strong>Create reservation:</strong> Book for that newly created passenger.</div>
-                        <a href="{{ url_for('reservations_create') }}" class="btn btn-xs btn-outline-primary ms-2">Go</a>
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Add two flight legs:</strong> In the reservation view, select and link 2 legs.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Create and link a payment:</strong> Use the payment modal on the reservation.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>View complete reservation:</strong> Show itinerary, passenger, and non-inflating payment sum.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Update a record:</strong> Edit passenger or reservation details and save.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Remove link safely:</strong> Unlink a leg or payment; verify entity is NOT deleted.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Safely delete an eligible record:</strong> Delete an unused entity or booking.
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Attempt invalid operation:</strong> Try party size = 0 or deleting a referenced airport. Show error handling.
-                    </li>
-                </ol>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Flight</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in recent_schedules %}
+                        <tr>
+                            <td><span class="badge bg-primary">{{ s.flight_number }}</span></td>
+                            <td>
+                                <strong>{{ s.origin_airport }}</strong>
+                                <i class="bi bi-arrow-right text-muted mx-1"></i>
+                                <strong>{{ s.destination_airport }}</strong>
+                            </td>
+                            <td><small class="text-muted">{{ s.scheduled_departure_time }}</small></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

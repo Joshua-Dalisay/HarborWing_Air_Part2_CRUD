@@ -38,7 +38,16 @@ def index():
         ORDER BY r.reservation_id DESC
         LIMIT 6
     """)
-    return render_template("index.html", stats=stats, recent_reservations=recent_reservations)
+
+    # Active flight schedules
+    recent_schedules = query_db("""
+        SELECT flight_number, origin_airport, destination_airport,
+               scheduled_departure_time, scheduled_arrival_time
+        FROM flight_schedule
+        ORDER BY flight_number
+        LIMIT 6
+    """)
+    return render_template("index.html", stats=stats, recent_reservations=recent_reservations, recent_schedules=recent_schedules)
 
 # =============================================================================
 # 1. PASSENGERS CRUD
